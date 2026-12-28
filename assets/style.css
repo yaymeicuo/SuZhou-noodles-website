@@ -1,0 +1,223 @@
+@charset "UTF-8";
+/* 姑苏面事 · 面之五章 —— 正式版样式
+   源码按屏分段：变量与基础 → 首屏四格拼图 → 滚动拉远骨架 → 面/汤/浇三章 → 五讲速览 → 页脚 → 弹窗 → 响应式 → 减弱动效
+   配色：夜色黑 #070606 · 汤油琥珀 #F2A93B · 葱叶青 #7DAC74 · 暖白 #F5EFE4 */
+
+:root{
+  --night:#070606;--night-2:#0F0D0B;--panel:#15110E;--cream:#F5EFE4;--muted:#B3A795;--line:#2A221B;
+  --amber:#F2A93B;--amber-deep:#C87A1E;--green:#7DAC74;--red:#E0603A;
+  --display:"Archivo","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  --text:"Archivo","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  --pad:4vw;--max:1360px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{background:var(--night);color:var(--cream);font:400 17px/1.8 var(--text);font-synthesis:none;-webkit-font-smoothing:antialiased}
+img{display:block;width:100%;height:100%;object-fit:cover}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+h1,h2,h3{font-family:var(--display);font-weight:900;line-height:1.04;letter-spacing:-.035em;text-wrap:balance}
+p{text-wrap:pretty}
+ul,ol{list-style:none}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+.wrap{width:min(var(--max),100% - 8vw);margin-inline:auto}
+.skip{position:absolute;left:-9999px;top:0;background:var(--amber);color:#140d05;padding:10px 16px;z-index:200;font-weight:700}
+.skip:focus{left:12px;top:12px}
+.eyebrow{display:flex;align-items:center;gap:12px;font:700 13px/1.4 var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--amber)}
+.eyebrow:before{content:"";display:block;width:24px;height:2px;background:currentColor}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 28px;border:1px solid transparent;border-radius:999px;background:var(--amber);color:#170e05;font:700 16px/1.2 var(--display);text-decoration:none;transition:background .2s,color .2s,transform .2s}
+.btn:hover{background:var(--cream);transform:translateY(-1px)}
+.btn.ghost{background:transparent;color:var(--cream);border-color:rgb(245 239 228/.4)}
+.btn.ghost:hover{background:var(--cream);color:var(--night);border-color:var(--cream)}
+
+/* ── 首屏：四格拼图 ── */
+.wall{min-height:100svh;display:flex;flex-direction:column;position:relative;overflow:hidden;background:var(--night)}
+.nav{display:flex;align-items:center;gap:30px;padding:0 var(--pad);min-height:68px;position:relative;z-index:5}
+.nav .brand{display:inline-flex;align-items:center;gap:10px;font:800 21px/1.2 var(--display);letter-spacing:-.02em;text-decoration:none;margin-right:auto;min-height:44px}
+.nav .brand i{display:block;width:11px;height:11px;background:var(--amber);border-radius:50%}
+.nav a.navlink{display:inline-flex;align-items:center;min-height:44px;font:500 15px/1.2 var(--display);color:#D6CCBD;text-decoration:none}
+.nav a.navlink:hover{color:var(--amber)}
+.nav .btn{min-height:44px;padding:8px 22px;font-size:15px}
+.hero-head{position:relative;padding:22px var(--pad) 28px;display:flex;justify-content:space-between;align-items:flex-end;gap:36px;z-index:3}
+.hero-head>div{position:relative;z-index:2}
+.hero-head h1{font-size:clamp(54px,7.8vw,124px);line-height:.94;letter-spacing:-.045em;color:var(--cream)}
+.steam{position:absolute;z-index:1;right:-2vw;top:-70px;width:76%;height:calc(100% + 110px);pointer-events:none;overflow:visible;opacity:.9;-webkit-mask-image:linear-gradient(180deg,#000 0%,#000 40%,transparent 76%);mask-image:linear-gradient(180deg,#000 0%,#000 40%,transparent 76%)}
+.steam path{fill:none;stroke:url(#noodleGrad);stroke-width:3.4;stroke-linecap:round;transform-box:fill-box;transform-origin:top center;animation:sway 4.8s ease-in-out infinite alternate;animation-delay:var(--d,0s)}
+@keyframes sway{from{transform:rotate(-1.6deg) scaleY(.97)}to{transform:rotate(1.8deg) scaleY(1.03)}}
+.tiles{flex:1;display:flex;min-height:0;position:relative;z-index:4}
+.tiles button{position:relative;flex:1;min-width:0;border:0;border-left:1px solid rgb(245 239 228/.14);padding:0;overflow:hidden;background:#15110e;color:var(--cream);text-align:left;transition:flex .65s cubic-bezier(.2,.8,.2,1);isolation:isolate}
+.tiles button:first-child{border-left:0}
+.tiles button.on{flex:2.75}
+.tiles button:focus-visible{outline-offset:-4px}
+.tiles img{position:absolute;inset:0;z-index:-2;transition:transform .8s cubic-bezier(.2,.8,.2,1),filter .5s ease;filter:saturate(.86) contrast(1.03)}
+.tiles button.on img{transform:scale(1.04)}
+.tiles button:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgb(7 6 6/.9) 0%,rgb(7 6 6/.28) 44%,rgb(7 6 6/.1) 100%),linear-gradient(90deg,rgb(7 6 6/.22),transparent 55%);transition:opacity .4s}
+.tiles button:not(.on):after{background:linear-gradient(0deg,rgb(7 6 6/.9) 0%,rgb(7 6 6/.58) 55%,rgb(7 6 6/.4) 100%)}
+.tiles button:hover img{transform:scale(1.05)}
+.tiles .tile-label{position:absolute;z-index:2;left:24px;right:20px;bottom:22px}
+.tiles .tile-label b{display:block;font:900 clamp(26px,2.6vw,42px)/1.1 var(--display);letter-spacing:-.03em}
+.tiles .tile-label small{display:block;margin-top:8px;font:400 15px/1.6 var(--text);color:#E6DCCB;max-width:17em}
+.tiles .tile-tag{position:absolute;z-index:2;left:24px;top:20px;font:700 12px/1.4 var(--display);letter-spacing:.14em;color:var(--amber);text-transform:uppercase}
+.tiles button:not(.on) .tile-label small{opacity:.86}
+.tiles .tile-label small{text-wrap:balance}
+@media (max-width:1180px) and (min-width:1021px){
+  .tiles .tile-tag{left:18px}
+  .tiles .tile-label{left:18px;right:16px}
+  .tiles .tile-label small{font-size:13px}
+}
+
+/* ── 滚动骨架（motion.js 认这些类名） ── */
+.pin{position:relative}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#0d0b09}
+.swap,.swap img,.widen{position:absolute;inset:0}
+.widen img{will-change:transform;object-position:50% 55%}
+.pin .veil{position:absolute;z-index:1;inset:0;pointer-events:none;background:linear-gradient(0deg,rgb(7 6 6/.92) 0%,rgb(7 6 6/.4) 40%,transparent 64%),linear-gradient(90deg,rgb(7 6 6/.45),transparent 60%)}
+.pin .cap{position:absolute;z-index:2;left:var(--pad);right:var(--pad);bottom:10vh;color:var(--cream);max-width:860px}
+.pin .cap h2{margin-top:16px;font-size:clamp(42px,6.2vw,96px);color:var(--cream);text-shadow:0 2px 24px rgb(0 0 0/.5)}
+.pin .cap p{margin-top:16px;max-width:31em;color:#EFE5D6;font-size:clamp(16px,1.3vw,19px);text-shadow:0 1px 16px rgb(0 0 0/.6)}
+.cap .cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-top:28px}
+.cap .cta a:not(.btn){display:inline-flex;align-items:center;min-height:44px;color:var(--cream);font-weight:500;text-decoration:none;border-bottom:1px solid rgb(245 239 228/.45)}
+.cap .cta a:not(.btn):hover{border-color:var(--cream)}
+
+/* ── 三章：面 / 汤 / 浇 ── */
+.one{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,.82fr);min-height:100svh;background:var(--night);border-top:1px solid var(--line)}
+.one.rev{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr)}
+.one.rev figure{order:2}
+.one figure{position:relative;min-height:64svh;overflow:hidden;background:#17120e}
+.one figure img{transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.one figure:hover img{transform:scale(1.025)}
+.one figure:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,rgb(7 6 6/.55),transparent 34%)}
+.one .figcap{position:absolute;z-index:2;left:26px;bottom:22px;display:inline-flex;align-items:center;gap:9px;font:600 13px/1.4 var(--display);letter-spacing:.08em;color:var(--cream);background:rgb(7 6 6/.66);padding:8px 12px;backdrop-filter:blur(6px)}
+.one .figcap i{display:block;width:7px;height:7px;border-radius:50%;background:var(--amber)}
+.one>div{padding:10vh clamp(28px,5vw,80px);align-self:center}
+.one .kai{font:900 clamp(84px,10vw,168px)/.9 var(--display);letter-spacing:-.05em;color:var(--cream);margin:14px 0 24px;display:block}
+.one.tang .kai{color:var(--amber)}
+.one.jiao .kai{color:var(--green)}
+.one h2{margin-top:16px;font-size:clamp(36px,4.2vw,66px);color:var(--cream)}
+.one.rev h2{font-size:clamp(34px,3.8vw,58px)}
+.one p.lead{margin-top:18px;color:#CFC4B3;font-size:17.5px;line-height:1.85;max-width:29em}
+.one b.note{display:block;margin-top:26px;font:700 clamp(22px,2.2vw,34px)/1.4 var(--display);letter-spacing:-.02em;color:var(--amber);max-width:16em;text-wrap:balance}
+.one.jiao b.note{color:var(--green)}
+.tagline{display:flex;flex-wrap:wrap;gap:8px 0;margin-top:26px;border-top:1px solid var(--line);padding-top:16px}
+.tagline span{font:500 15px/1.5 var(--text);color:#D6CBBB;padding:0 14px;border-left:1px solid var(--line)}
+.tagline span:first-child{padding-left:0;border-left:0}
+.tagline span:last-child{padding-right:0}
+
+/* 汤：红白切换 */
+.soup-tabs{display:inline-flex;gap:8px;margin-top:24px;padding:0;background:transparent}
+.soup-tab{min-height:48px;padding:8px 22px;border:1px solid rgb(245 239 228/.32);border-radius:999px;background:transparent;color:var(--cream);font:700 15px/1.2 var(--display);transition:background .2s,color .2s,border-color .2s}
+.soup-tab:hover{border-color:var(--amber)}
+.soup-tab[aria-selected="true"]{background:var(--amber);border-color:var(--amber);color:#170e05}
+.soup-desc{margin-top:18px;color:#CFC4B3;font-size:17.5px;line-height:1.85;max-width:29em;min-height:4.6em}
+.soup-fig img{position:absolute;inset:0;opacity:0;transition:opacity .55s ease}
+.soup-fig img.show{opacity:1}
+.soup-fig .figcap{transition:opacity .3s}
+.soup-fig .figcap[hidden]{display:none}
+
+/* ── 五讲速览 ── */
+.strip{background:var(--night-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:34px 0 36px}
+.strip .head{display:flex;justify-content:space-between;align-items:baseline;gap:20px;flex-wrap:wrap;margin-bottom:24px}
+.strip .head h2{font-size:clamp(24px,2.4vw,36px);color:var(--cream);letter-spacing:-.02em}
+.strip .head span{font:500 14px/1.5 var(--text);color:var(--muted)}
+.strip-grid{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line)}
+.strip-grid div{padding:20px 22px 2px;border-left:1px solid var(--line);min-height:148px}
+.strip-grid div:first-child{border-left:0;padding-left:0}
+.strip-grid b{display:block;font:900 38px/1 var(--display);letter-spacing:-.03em;color:var(--cream)}
+.strip-grid div:nth-child(1) b,.strip-grid div:nth-child(3) b{color:var(--amber)}
+.strip-grid div:nth-child(5) b{color:var(--green)}
+.strip-grid h3{margin-top:10px;font:700 17px/1.4 var(--display);letter-spacing:0;color:var(--cream)}
+.strip-grid p{margin-top:5px;font-size:15px;line-height:1.65;color:var(--muted)}
+
+/* ── 页脚 ── */
+.foot{background:var(--night);padding:42px 0 38px;color:var(--muted)}
+.foot .wrap{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:32px}
+.foot b{display:block;color:var(--cream);font:900 20px/1.3 var(--display);margin-bottom:8px}
+.foot p{font-size:15px;line-height:1.8;max-width:32em}
+.foot a{color:var(--cream);text-underline-offset:3px}
+.foot a:hover{color:var(--amber)}
+.foot .jump{display:flex;flex-wrap:wrap;gap:0 22px;margin-top:2px}
+.foot .jump a{display:inline-flex;align-items:center;min-height:44px}
+.foot .tiny{font-size:13px;line-height:1.75;color:#A69B8B;margin-top:10px}
+.noscript{background:var(--panel);border-top:1px solid var(--line);padding:18px 0;color:#D8CDBD;font-size:15px;line-height:1.8}
+
+/* ── 到店弹窗 ── */
+dialog.modal{width:min(560px,calc(100% - 32px));border:1px solid #44372b;border-radius:18px;background:var(--panel);color:var(--cream);padding:0;margin:auto}
+dialog.modal[open]{animation:modal-in .26s cubic-bezier(.2,.8,.2,1)}
+@keyframes modal-in{from{opacity:0;transform:translateY(12px) scale(.98)}}
+dialog.modal::backdrop{background:rgb(4 3 3/.8);backdrop-filter:blur(5px)}
+.modal-in{padding:clamp(26px,4vw,42px);position:relative}
+.modal h3{font-size:clamp(28px,3vw,38px);line-height:1.25;padding-right:44px;color:var(--cream)}
+.modal-close{position:absolute;right:14px;top:14px;width:44px;height:44px;border:1px solid rgb(245 239 228/.3);border-radius:50%;background:transparent;font:500 22px/1 var(--display);color:var(--cream)}
+.modal-close:hover{background:var(--cream);color:var(--night)}
+.modal p{margin-top:16px;color:#C9BEAD;font-size:16px}
+.modal dl{margin-top:22px;border-top:1px solid var(--line)}
+.modal dl div{display:grid;grid-template-columns:5.5em 1fr;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.modal dt{color:var(--muted);font-size:15px}
+.modal dd{font-weight:700;font-size:16px;color:var(--cream)}
+.modal .btn{margin-top:24px}
+
+/* ── 平板 / 手机 ── */
+@media (max-width:1020px){
+  .nav a.navlink{display:none}
+  .hero-head{display:block}
+  .steam{width:100%;right:-20%;top:-40px;opacity:.55}
+  .tiles{display:grid;grid-template-columns:1fr 1fr;flex:1;min-height:300px}
+  .tiles button{min-height:0;flex:none!important;border-left:0;border-top:1px solid rgb(245 239 228/.14)}
+  .tiles button:nth-child(odd){border-right:1px solid rgb(245 239 228/.14)}
+  .tiles button img{filter:saturate(.5) brightness(.64) contrast(1.02)}
+  .tiles button.on{outline:2px solid var(--amber);outline-offset:-2px}
+  .tiles button.on img{filter:saturate(.96) contrast(1.03);transform:scale(1.03)}
+  .tiles button:not(.on):hover img{transform:none}
+  .tiles .tile-tag{left:24px;top:18px}
+  .tiles .tile-label{left:24px;right:22px;bottom:20px}
+  .tiles .tile-label b{font-size:clamp(28px,4vw,40px)}
+  .strip-grid{grid-template-columns:repeat(3,1fr)}
+  .strip-grid div:nth-child(4){border-left:0;padding-left:0}
+  .strip-grid div{border-top:1px solid var(--line);margin-top:0}
+  .strip-grid div:nth-child(-n+3){border-top:0}
+  .one,.one.rev{grid-template-columns:1fr;min-height:0}
+  .one.rev figure{order:0}
+  .one figure{min-height:58svh}
+  .one>div{padding:8vh 6vw 10vh}
+  .foot .wrap{grid-template-columns:1fr;gap:22px}
+}
+@media (max-width:700px){
+  body{font-size:16px}
+  .nav{padding:0 5vw;min-height:58px;gap:14px}
+  .nav .brand{font-size:18px}
+  .nav .btn{min-height:46px;padding:7px 16px;font-size:14px}
+  .hero-head{padding:16px 5vw 22px}
+  .hero-head h1{font-size:clamp(46px,13.4vw,70px)}
+  .steam{top:-20px;height:calc(100% + 40px);right:-42%;width:150%;opacity:.42}
+  .tiles .tile-label{left:16px;right:14px;bottom:16px}
+  .tiles .tile-label b{font-size:28px}
+  .tiles .tile-label small{font-size:14px;line-height:1.5;margin-top:5px}
+  .tiles .tile-tag{left:16px;top:14px;font-size:11px}
+  .pin .cap{bottom:9vh}
+  .pin .cap h2{font-size:clamp(40px,12vw,58px)}
+  .pin .cap p{font-size:16px}
+  .one figure{min-height:50svh}
+  .one>div{padding:7vh 6vw 9vh}
+  .one .kai{font-size:88px;margin-bottom:18px}
+  .one h2{font-size:clamp(34px,9.6vw,46px)}
+  .one p.lead,.soup-desc{font-size:16px}
+  .one b.note{font-size:24px;margin-top:22px}
+  .tagline span{font-size:14px;padding:0 10px}
+  .soup-tab{min-height:46px;padding:8px 18px;font-size:14px}
+  .strip{padding:28px 0 30px}
+  .strip-grid{grid-template-columns:1fr 1fr}
+  .strip-grid div{padding:18px 16px 4px;min-height:0}
+  .strip-grid div:nth-child(odd){border-left:0;padding-left:0}
+  .strip-grid div:nth-child(3){border-top:1px solid var(--line)}
+  .strip-grid div:nth-child(4){border-top:1px solid var(--line);border-left:1px solid var(--line);padding-left:16px}
+  .strip-grid div:nth-child(5){grid-column:1 / -1;border-left:0;padding-left:0;border-top:1px solid var(--line)}
+  .strip-grid b{font-size:32px}
+  .strip-grid p{font-size:16px}
+  .foot{padding:32px 0 30px}
+  .foot p{font-size:15px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*:before,*:after{transition:none!important;animation:none!important}
+  .btn:hover,.tiles button:hover img,.one figure:hover img{transform:none}
+}
